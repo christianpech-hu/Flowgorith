@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Tienda Virtual Chris"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value="Simulador de punto de venta con cesta, busqueda de productos, cobro y cambio."/>
+        <attribute name="saved" value="2026-04-22 05:55:19 p. m."/>
+        <attribute name="created" value="Q2hyaXN0aWFuO0NIUklTUEM7MjAyNi0wNC0yMjswNTo1NDoxMiBwLiBtLjsyOTI0"/>
+        <attribute name="edited" value="Q2hyaXN0aWFuO0NIUklTUEM7MjAyNi0wNC0yMjswNTo1NToxOSBwLiBtLjsxOzMwNDA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="opcion" type="Integer" array="False" size=""/>
+            <declare name="codigo" type="Integer" array="False" size=""/>
+            <declare name="total" type="Real" array="False" size=""/>
+            <declare name="pago" type="Real" array="False" size=""/>
+            <declare name="cobrado" type="Boolean" array="False" size=""/>
+            <declare name="existe" type="Boolean" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="numCesta" type="Integer" array="False" size=""/>
+            <declare name="codigos" type="Integer" array="True" size="10"/>
+            <declare name="nombres" type="String" array="True" size="10"/>
+            <declare name="precios" type="Real" array="True" size="10"/>
+            <declare name="cestaPrecios" type="Real" array="True" size="50"/>
+            <declare name="cestaNombres" type="String" array="True" size="50"/>
+            <assign variable="codigos[0]" expression="101"/>
+            <assign variable="nombres[0]" expression="&quot;Manzana&quot;"/>
+            <assign variable="precios[0]" expression="5.00"/>
+            <assign variable="codigos[1]" expression="102"/>
+            <assign variable="nombres[1]" expression="&quot;Leche&quot;"/>
+            <assign variable="precios[1]" expression="18.50"/>
+            <assign variable="codigos[2]" expression="103"/>
+            <assign variable="nombres[2]" expression="&quot;Pan&quot;"/>
+            <assign variable="precios[2]" expression="12.00"/>
+            <assign variable="codigos[3]" expression="104"/>
+            <assign variable="nombres[3]" expression="&quot;Huevos&quot;"/>
+            <assign variable="precios[3]" expression="30.00"/>
+            <assign variable="codigos[4]" expression="105"/>
+            <assign variable="nombres[4]" expression="&quot;Refresco&quot;"/>
+            <assign variable="precios[4]" expression="22.00"/>
+            <assign variable="codigos[5]" expression="106"/>
+            <assign variable="nombres[5]" expression="&quot;Jabon&quot;"/>
+            <assign variable="precios[5]" expression="15.00"/>
+            <assign variable="codigos[6]" expression="107"/>
+            <assign variable="nombres[6]" expression="&quot;Arroz&quot;"/>
+            <assign variable="precios[6]" expression="25.00"/>
+            <assign variable="codigos[7]" expression="108"/>
+            <assign variable="nombres[7]" expression="&quot;Frijoles&quot;"/>
+            <assign variable="precios[7]" expression="28.00"/>
+            <assign variable="codigos[8]" expression="109"/>
+            <assign variable="nombres[8]" expression="&quot;Aceite&quot;"/>
+            <assign variable="precios[8]" expression="45.00"/>
+            <assign variable="codigos[9]" expression="110"/>
+            <assign variable="nombres[9]" expression="&quot;Azucar&quot;"/>
+            <assign variable="precios[9]" expression="20.00"/>
+            <assign variable="opcion" expression="0"/>
+            <assign variable="numCesta" expression="0"/>
+            <assign variable="total" expression="0"/>
+            <assign variable="pago" expression="0"/>
+            <assign variable="cobrado" expression="False"/>
+            <while expression="opcion != 3">
+                <output expression="&quot;=== TIENDA VIRTUAL CHRIS ===&quot;" newline="True"/>
+                <output expression="&quot;1. Agregar producto al carrito&quot;" newline="True"/>
+                <output expression="&quot;2. Terminar Compra&quot;" newline="True"/>
+                <output expression="&quot;3. Salir del programa&quot;" newline="True"/>
+                <input variable="opcion"/>
+                <if expression="opcion == 1">
+                    <then>
+                        <output expression="&quot;=== PRODUCTOS DISPONIBLES ===&quot;" newline="True"/>
+                        <output expression="&quot;101 - Manzana        $5.00&quot;" newline="True"/>
+                        <output expression="&quot;102 - Leche          $18.50&quot;" newline="True"/>
+                        <output expression="&quot;103 - Pan            $12.00&quot;" newline="True"/>
+                        <output expression="&quot;104 - Huevos         $30.00&quot;" newline="True"/>
+                        <output expression="&quot;105 - Refresco       $22.00&quot;" newline="True"/>
+                        <output expression="&quot;106 - Jabon          $15.00&quot;" newline="True"/>
+                        <output expression="&quot;107 - Arroz          $25.00&quot;" newline="True"/>
+                        <output expression="&quot;108 - Frijoles       $28.00&quot;" newline="True"/>
+                        <output expression="&quot;109 - Aceite         $45.00&quot;" newline="True"/>
+                        <output expression="&quot;110 - Azucar         $20.00&quot;" newline="True"/>
+                        <output expression="&quot;==============================&quot;" newline="True"/>
+                        <input variable="codigo"/>
+                        <assign variable="existe" expression="False"/>
+                        <for variable="i" start="0" end="9" direction="inc" step="1">
+                            <if expression="codigo == codigos[i]">
+                                <then>
+                                    <assign variable="cestaNombres[numCesta]" expression="nombres[i]"/>
+                                    <assign variable="cestaPrecios[numCesta]" expression="precios[i]"/>
+                                    <assign variable="numCesta" expression="numCesta + 1"/>
+                                    <assign variable="total" expression="total + precios[i]"/>
+                                    <assign variable="existe" expression="True"/>
+                                    <output expression="&quot;Producto agregado: &quot; &amp; nombres[i] &amp; &quot; - $&quot; &amp; precios[i]" newline="True"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </for>
+                        <if expression="existe == False">
+                            <then>
+                                <output expression="&quot;Producto no encontrado. Verifique el codigo.&quot;" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="opcion == 2">
+                            <then>
+                                <if expression="numCesta == 0">
+                                    <then>
+                                        <output expression="&quot;La cesta esta vacia. Agregue productos primero.&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;=== PRODUCTOS EN CANASTA ===&quot;" newline="True"/>
+                                        <for variable="i" start="0" end="numCesta - 1" direction="inc" step="1">
+                                            <output expression="cestaNombres[i] &amp; &quot;  $&quot; &amp; cestaPrecios[i]" newline="True"/>
+                                        </for>
+                                        <output expression="&quot;TOTAL DE SU COMPRA: $&quot; &amp; total" newline="True"/>
+                                        <assign variable="cobrado" expression="False"/>
+                                        <while expression="cobrado == False">
+                                            <input variable="pago"/>
+                                            <if expression="pago &lt; total">
+                                                <then>
+                                                    <output expression="&quot;Importe insuficiente. El total es $&quot; &amp; total" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <if expression="pago &gt; total">
+                                                        <then>
+                                                            <output expression="&quot;Cambio: $&quot; &amp; (pago - total)" newline="True"/>
+                                                        </then>
+                                                        <else>
+                                                            <output expression="&quot;Pago exacto. Gracias!&quot;" newline="True"/>
+                                                        </else>
+                                                    </if>
+                                                    <assign variable="cobrado" expression="True"/>
+                                                </else>
+                                            </if>
+                                        </while>
+                                        <assign variable="numCesta" expression="0"/>
+                                        <assign variable="total" expression="0"/>
+                                        <assign variable="pago" expression="0"/>
+                                        <assign variable="cobrado" expression="False"/>
+                                        <output expression="&quot;Compra realizada. Vuelva pronto.&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="opcion == 3">
+                                    <then>
+                                        <output expression="&quot;Gracias por comprar en la tienda de Chris. Hasta luego!&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Opcion invalida. Ingrese 1, 2 o 3.&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+</flowgorithm>
